@@ -168,7 +168,7 @@ function gambar(x, W, H) {
 }
 function nilai() { gambar(kx, 360, 480); return Inti.nilai(kx.getImageData(0, 0, 360, 480).data, 360, 480); }
 let tn; function lukisPas() {
-  gambar(px, 360, 480); px.save(); px.fillStyle = '#140a1899'; px.beginPath(); px.rect(0, 0, 360, 480); px.ellipse(180, 240, 130, 182, 0, 0, 7, true); px.fill('evenodd'); px.strokeStyle = '#fff'; px.lineWidth = 4; px.beginPath(); px.ellipse(180, 240, 130, 182, 0, 0, 7); px.stroke(); px.restore();
+  gambar(px, 360, 480); px.save(); px.fillStyle = '#140a1899'; px.beginPath(); px.rect(0, 0, 360, 480); px.moveTo(310, 240); px.ellipse(180, 240, 130, 182, 0, 0, Math.PI * 2); px.fill('evenodd'); px.strokeStyle = '#fff'; px.lineWidth = 4; px.beginPath(); px.ellipse(180, 240, 130, 182, 0, 0, 7); px.stroke(); px.restore();
   clearTimeout(tn); tn = setTimeout(() => { const m = nilai(), b = m.status === 'baik'; $('nilaiPas').className = b ? 'ok' : 'awas'; $('nilaiPas').textContent = b ? `Garisnya terbaca, nilai ${m.garis} dari 100.` : m.status === 'gelap' ? 'Terlalu gelap.' : m.status === 'silau' ? 'Terlalu silau.' : m.status === 'jauh' ? 'Jarinya belum memenuhi oval. Perbesar atau geser.' : `Belum terbaca, nilai ${m.garis} dari 100. Perbesar atau geser ke ujung jari.`; }, 120);
 }
 async function cariPas() { // coba beberapa ukuran dan letak, pilih yang terluas dengan garis jelas
@@ -226,6 +226,7 @@ document.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => ke(b.datas
 const kataSetuju = () => $('kataSetuju').textContent = $('anak').checked ? 'Saya orang tua atau wali anak ini, dan saya mengizinkan jarinya difoto.' : 'Saya setuju jari saya difoto dengan halaman ini.';
 $('dewasa').onchange = $('anak').onchange = () => { $('setuju').checked = false; kataSetuju(); }; kataSetuju();
 $('mulai').onclick = async () => { if (!$('setuju').checked) { $('salah').textContent = 'Centang persetujuannya dulu, ya.'; $('setuju').focus(); return; } $('salah').textContent = ''; if (Object.keys(S.foto).length) { S.foto = {}; await kosongkan().catch(() => { }); } S.ke = 0; potret(); };
+$('setuju').onchange = () => { $('salah').textContent = ''; };
 $('lanjutkan').onclick = () => ke('daftar');
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S.layar === 'kamera') tutupKamera(); } else if (S.layar === 'kamera') potret(); });
 buangLama().then(s => { for (const f of s) if (JARI.some(j => j.id === f.id)) S.foto[f.id] = f; const ada = Object.keys(S.foto).length; $('lanjutkan').hidden = !ada; if (ada) $('mulai').textContent = 'Mulai orang baru, hapus foto lama'; });
