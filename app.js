@@ -205,11 +205,11 @@ $('pakaiPas').onclick = async () => {
 // ---- simpan dan bagikan ----
 const berkas = () => JARI.filter(j => S.foto[j.id]).map(j => new File([S.foto[j.id].blob], j.berkas, { type: 'image/jpeg' }));
 const bolehBagi = () => { try { return !unduhan && !!navigator.canShare?.({ files: berkas() }); } catch { return false; } };
-$('bagikan').onclick = async () => { try { await navigator.share({ files: berkas(), title: 'Foto sidik jari' }); } catch (e) { if (e.name !== 'AbortError') pesan('Belum bisa dibagikan dari sini. Pakai Simpan ke HP.'); } };
+$('bagikan').onclick = async () => { try { await navigator.share({ files: berkas(), title: 'KenalAku' }); } catch (e) { if (e.name !== 'AbortError') pesan('Belum bisa dibagikan dari sini. Pakai Simpan ke HP.'); } };
 $('simpan').onclick = async () => {
   const isi = await Promise.all(JARI.filter(j => S.foto[j.id]).map(async j => ({ nama: j.berkas, data: new Uint8Array(await S.foto[j.id].blob.arrayBuffer()) }))), z = Inti.zip(isi);
-  if (unduhan) { try { await unduhan.save({ filename: 'foto-sidik-jari.zip', data: z }); pesan('Tersimpan.'); } catch (e) { if (e.code !== 'declined') pesan('Belum bisa disimpan dari sini. Buka halaman ini di browser.'); } return; }
-  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(z), download: 'foto-sidik-jari.zip' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); pesan('Disimpan sebagai foto-sidik-jari.zip di folder Unduhan.');
+  if (unduhan) { try { await unduhan.save({ filename: 'KenalAku-foto-jari.zip', data: z }); pesan('Tersimpan.'); } catch (e) { if (e.code !== 'declined') pesan('Belum bisa disimpan dari sini. Buka halaman ini di browser.'); } return; }
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(z), download: 'KenalAku-foto-jari.zip' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); pesan('Disimpan sebagai KenalAku-foto-jari.zip di folder Unduhan.');
 };
 $('hapus').onclick = () => { $('yakin').hidden = false; $('hapusTidak').focus(); };
 $('hapusTidak').onclick = () => $('yakin').hidden = true;

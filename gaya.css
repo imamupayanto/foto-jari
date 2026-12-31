@@ -6,7 +6,7 @@ h1{font-size:clamp(28px,8vw,42px);line-height:1.08;margin:0;font-weight:800;lett
 p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}
 .isi,.kulit>*{max-width:520px;margin-inline:auto;padding-inline:18px}
 .isi{display:grid;gap:16px;padding-block:20px 48px}
-.kulit{background:var(--skin);padding-top:26px}.kulit svg{display:block;width:100%;height:auto;max-height:240px;padding:0;margin-top:10px}
+.kulit{background:var(--skin);padding-top:26px}.merek{font-weight:800;font-size:19px;margin-bottom:10px}.kulit svg{display:block;width:100%;height:auto;max-height:240px;padding:0;margin-top:10px}
 .g{fill:light-dark(#f4a98f,#8a4a62)}.r{fill:none;stroke:light-dark(#c4664a,#d98a92);stroke-width:4;stroke-linecap:round}.o{fill:none;stroke:var(--red);stroke-width:5}
 .cara{margin:0;padding-left:1.3em;font-weight:600}.cara li{padding:3px 0}.cara li::marker{color:var(--red)}
 fieldset{border:0;margin:0;padding:0;display:grid}legend{font-weight:700;padding:0}
