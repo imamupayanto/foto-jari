@@ -213,7 +213,7 @@ $('simpan').onclick = async () => {
 };
 $('hapus').onclick = () => { $('yakin').hidden = false; $('hapusTidak').focus(); };
 $('hapusTidak').onclick = () => $('yakin').hidden = true;
-$('hapusYa').onclick = async () => { try { await kosongkan(); } catch { } Object.keys(url).forEach(k => { URL.revokeObjectURL(url[k]); delete url[k]; }); S.foto = {}; S.ke = 0; ke('awal'); $('setuju').checked = false; $('lanjutkan').hidden = true; $('mulai').textContent = 'Mulai foto'; pesan('Semua foto dihapus dari halaman ini.'); };
+$('hapusYa').onclick = async () => { try { await kosongkan(); } catch { } Object.keys(url).forEach(k => { URL.revokeObjectURL(url[k]); delete url[k]; }); S.foto = {}; S.ke = 0; ke('awal'); $('setuju').checked = false; $('lanjutkan').hidden = true; $('mulai').textContent = 'Mulai foto'; $('mulai').className = 'b'; pesan('Semua foto dihapus dari halaman ini.'); };
 
 // ---- tombol ----
 $('kilat').onclick = () => { S.kilat = !S.kilat; atur(); };
@@ -229,6 +229,6 @@ $('mulai').onclick = async () => { if (!$('setuju').checked) { $('salah').textCo
 $('setuju').onchange = () => { $('salah').textContent = ''; };
 $('lanjutkan').onclick = () => ke('daftar');
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (S.layar === 'kamera') tutupKamera(); } else if (S.layar === 'kamera') potret(); });
-buangLama().then(s => { for (const f of s) if (JARI.some(j => j.id === f.id)) S.foto[f.id] = f; const ada = Object.keys(S.foto).length; $('lanjutkan').hidden = !ada; if (ada) $('mulai').textContent = 'Mulai orang baru, hapus foto lama'; });
+buangLama().then(s => { for (const f of s) if (JARI.some(j => j.id === f.id)) S.foto[f.id] = f; const ada = Object.keys(S.foto).length; $('lanjutkan').hidden = !ada; if (ada) { $('mulai').textContent = 'Mulai orang baru, hapus foto lama'; $('mulai').className = 'b2'; $('lanjutkan').className = 'b'; $('mulai').before($('lanjutkan')); } });
 window.claude?.use?.('downloads').then(d => unduhan = d).catch(() => { });
 }
