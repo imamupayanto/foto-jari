@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Foto sidik jari</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src blob: data:; media-src blob: mediastream:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="gaya.css">
+</head><body>
+<main id="awal" class="layar">
+  <div class="kulit"><h1>Foto 10 jari, langsung dari HP</h1>
+  <svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M95 200V96a55 62 0 0 1 110 0v104"/><g class="r"><path d="M110 176c-6-34-7-60 0-84 12-36 68-36 80 0 7 24 6 50 0 84"/><path d="M122 180c-6-34-7-58-1-78 10-28 48-28 58 0 6 20 5 44-1 78"/><path d="M134 184c-6-34-6-56-1-72 7-20 27-20 34 0 5 16 5 38-1 72"/><path d="M145 188c-4-34-4-54-1-66 3-9 9-9 12 0 3 12 3 32-1 66"/></g><ellipse class="o" cx="150" cy="112" rx="62" ry="80"/></svg></div>
+  <div class="isi">
+    <ol class="cara"><li>Kilat dan zoom 3x menyala sendiri.</li><li>Isi oval dengan ujung jari.</li><li>Foto terambil begitu garisnya tajam.</li></ol>
+    <p><b>Foto tidak dikirim ke mana pun.</b> Semuanya tetap di HP ini sampai kamu sendiri yang menyimpan atau membagikannya.</p>
+    <fieldset><legend>Jari siapa yang difoto?</legend>
+      <label><input type="radio" name="siapa" id="dewasa" value="dewasa" checked> Jari saya sendiri</label>
+      <label><input type="radio" name="siapa" id="anak" value="anak"> Jari anak saya</label></fieldset>
+    <label class="cek"><input type="checkbox" id="setuju"><span id="kataSetuju"></span></label>
+    <p class="awas" id="salah" role="alert"></p>
+    <button class="b" id="mulai">Mulai foto</button>
+    <button class="b3" id="lanjutkan" hidden>Lanjutkan foto yang tadi</button>
+  </div>
+</main>
+
+<main id="daftar" class="layar" hidden>
+  <div class="isi"><h1 id="judulDaftar">Pilih jari</h1><p id="ketDaftar"></p>
+    <div id="tangan"></div>
+    <button class="b" id="bagikan" hidden>Bagikan foto</button>
+    <button class="b2" id="simpan" hidden>Simpan ke HP</button>
+    <button class="b" id="teruskan">Lanjut foto</button>
+    <p class="kecil" id="ketSimpan"></p>
+    <button class="b3" id="hapus">Hapus semua foto</button>
+    <div id="yakin" class="kotak" hidden><p>Hapus semua foto jari dari halaman ini? Ini tidak bisa dibatalkan.</p><div class="dua"><button class="b2" id="hapusYa">Ya, hapus</button><button class="b" id="hapusTidak">Jangan</button></div></div>
+  </div>
+</main>
+
+<main id="kamera" class="layar gelap" hidden>
+  <div class="atas"><button class="b3" data-ke="daftar">Semua jari</button><h1 id="namaJari"></h1></div>
+  <div class="bingkai" id="bingkai"><video id="video" playsinline muted autoplay></video>
+    <svg viewBox="0 0 360 480" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H360V480H0ZM180 58A130 182 0 1 0 180 422A130 182 0 1 0 180 58Z"/><ellipse id="cincin0" cx="180" cy="240" rx="130" ry="182"/><ellipse id="cincin" cx="180" cy="240" rx="130" ry="182" pathLength="100"/></svg></div>
+  <p id="arahan" role="status">Membuka kamera…</p>
+  <p class="kecil" id="alat"></p>
+  <div class="tombol"><button class="t" id="kilat" aria-pressed="true">Kilat</button><button class="rana" id="rana" aria-label="Ambil foto sekarang"></button><button class="t" id="zoom">Zoom 3x</button></div>
+  <label class="b2 pilih"><span>Pilih dari galeri</span><input type="file" accept="image/*" id="galeri1"></label>
+</main>
+
+<main id="tanpaKamera" class="layar" hidden>
+  <div class="isi"><h1 id="namaJari2"></h1><p class="awas" id="sebab"></p>
+    <p>Pakai kamera HP biasa: nyalakan kilat, atur zoom 3x, isi layar dengan ujung jari, ketuk ujung jari sampai tajam, lalu foto.</p>
+    <label class="b pilih"><span>Buka kamera HP</span><input type="file" accept="image/*" capture="environment" id="kameraHp"></label>
+    <label class="b2 pilih"><span>Pilih dari galeri</span><input type="file" accept="image/*" id="galeri2"></label>
+    <button class="b2" id="cobaLagi">Coba kamera halaman ini lagi</button>
+    <button class="b3" data-ke="daftar">Semua jari</button></div>
+</main>
+
+<main id="paskan" class="layar" hidden>
+  <div class="isi"><h1>Paskan jari di oval</h1><p>Geser fotonya, lalu atur besarnya.</p>
+    <canvas id="kanvas" width="360" height="480"></canvas>
+    <label class="f">Besar <input type="range" id="besar" min="1" max="8" step="0.05" value="1"></label>
+    <p id="nilaiPas" role="status"></p>
+    <button class="b" id="pakaiPas">Pakai posisi ini</button>
+    <div class="dua"><button class="b2" id="putar">Putar</button><button class="b2" id="batalPas">Batal</button></div></div>
+</main>
+
+<main id="lihat" class="layar" hidden>
+  <div class="isi"><h1 id="judulLihat"></h1><img id="hasil" alt="Foto ujung jari yang baru diambil"><p id="ketLihat"></p>
+    <button class="b" id="utama"></button><button class="b2" id="kedua"></button></div>
+</main>
+<p id="pesan" role="status" hidden></p>
+<script src="inti.js"></script><script src="app.js"></script>
+</body></html>
